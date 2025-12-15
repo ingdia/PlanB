@@ -26,8 +26,9 @@
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StatCard from "@/components/ui/statuscard";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Users, CheckCircle, Clock, View } from "lucide-react";
 
 const surveyData = [
   {
@@ -65,44 +66,52 @@ export default function Surveys() {
       <div className="flex-1 flex flex-col">
         <Navbar />
         <main className="flex-1 p-4 overflow-auto" style={{ backgroundColor: '#EEF3FD' }}>
-          <h1 className="text-2xl font-bold mb-4">Surveys</h1>
+          <h1 className="text-2xl font-bold mb-4" style={{ color: '#34597E'}}>Survey Management</h1>
 
           {/* Header + Add Survey */}
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold" style={{ color: '#796666' }}>Survey Management</h2>
-            <button className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+            <h2 className="text-xl font-semibold" style={{ color: '#796666' }}>manage and track your surveys for your cohort Participants</h2>
+            <button className="flex items-center gap-2 px-4 py-2 rounded-md" style={{ background: 'linear-gradient(135deg, #0B609D, #666666)', color: 'white' }}>
               <Plus className="w-4 h-4" />
               Add Survey
             </button>
           </div>
 
           {/* Status Summary */}
-          <div className="grid grid-cols-3 gap-4 mb-6">
-            <div className="p-4 rounded-lg" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.3)' }}>
-              <h3 className="text-sm text-gray-500">Active Survey</h3>
-              <p className="text-xl font-semibold text-gray-800">1</p>
-            </div>
-            <div className="p-4 rounded-lg" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.3)' }}>
-              <h3 className="text-sm text-gray-500">Completed</h3>
-              <p className="text-xl font-semibold text-gray-800">1</p>
-            </div>
-            <div className="p-4 rounded-lg" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.3)' }}>
-              <h3 className="text-sm text-gray-500">Pending</h3>
-              <p className="text-xl font-semibold text-gray-800">7</p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <StatCard 
+              icon={<Users size={32} />}
+              title="Active Survey"
+              value={1}
+              subtext="Currently running"
+            />
+            <StatCard 
+              icon={<CheckCircle size={32} />}
+              title="Completed"
+              value={1}
+              subtext="This month"
+            />
+            <StatCard 
+              icon={<Clock size={32} />}
+              title="Pending"
+              value={7}
+              subtext="Awaiting responses"
+            />
           </div>
 
           {/* Period Filters */}
-          <div className="flex gap-4 mb-6">
+          <div className="flex justify-end gap-4 mb-6">
             {['All', 'Start', 'Middle', 'End'].map((period) => (
               <button
                 key={period}
-                onClick={() => setFilter(period as any)}
-                className={`px-4 py-2 rounded-full ${
-                  filter === period
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
-                }`}
+                onClick={() => setFilter(period as 'All' | 'Start' | 'Middle' | 'End')}
+                className="px-4 py-2 rounded-full"
+                style={{
+                  background: filter === period 
+                    ? 'linear-gradient(135deg, #0B609D, #666666)' 
+                    : '#D9D9D9',
+                  color: filter === period ? 'white' : '#666666'
+                }}
               >
                 {period}
               </button>
@@ -111,20 +120,21 @@ export default function Surveys() {
 
           {/* Survey Table */}
           <div className="overflow-x-auto">
-            <table className="min-w-full rounded-lg" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.3)' }}>
+            <table className="min-w-full" style={{ backgroundColor: '#FFFFFF', boxShadow: '0 15px 35px rgba(0, 0, 0, 0.3)', border: '1px solid #999999', borderRadius: '12px', overflow: 'hidden' }}>
               <thead>
-                <tr className="text-left border-b border-gray-200">
+                <tr className="text-left" style={{ borderBottom: '1px solid #999999' }}>
                   <th className="p-4">ID</th>
                   <th>Name of Survey</th>
                   <th>Period</th>
                   <th>Nbr of Participants</th>
                   <th>Status</th>
                   <th>Actions</th>
+                  <th>View</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredSurveys.map((survey) => (
-                  <tr key={survey.id} className="border-b border-gray-100">
+                  <tr key={survey.id} style={{ borderBottom: '1px solid #999999' }}>
                     <td className="p-4">{survey.id}</td>
                     <td>{survey.name}</td>
                     <td>{survey.period}</td>
@@ -136,7 +146,12 @@ export default function Surveys() {
                           {survey.status}
                         </button>
                       )}
-                      <button className="px-2 py-1 text-xs bg-blue-600 text-white rounded">View</button>
+                    </td>
+                    <td>
+                      <button className="flex items-center gap-1 px-2 py-1 text-xs rounded" style={{ backgroundColor: 'white', color: 'black', border: '1px solid black' }}>
+                        <View className="w-3 h-3" />
+                        View
+                      </button>
                     </td>
                   </tr>
                 ))}

@@ -7,7 +7,7 @@ export default function Navbar() {
     <header className="px-8 py-8 flex items-center justify-between" style={{ backgroundColor: '#EEF3FD' }}>
       <div>
         <h1 className="text-2xl font-bold" style={{ color: '#34597E' }}>Facilitator Dashboard</h1>
-        <p className="text-xl py-2" style={{ color: '#796666' }}>Overview</p>
+        {/* <p className="text-xl py-2" style={{ color: '#796666' }}>Overview</p> */}
       </div>
 
       <div className="flex items-center gap-6">
